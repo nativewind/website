@@ -34,7 +34,7 @@ See [Dynamic Themes](/v5/guides/themes) for provider examples.
 | Option | Default | Description |
 | --- | --- | --- |
 | `globalClassNamePolyfill` | `true` | Enables the babel transform that rewrites imports to add `className` support to all React Native components |
-| `typescriptEnvPath` | `"nativewind-env.d.ts"` | Path for the generated TypeScript declaration file that adds `className` types |
+| `typescriptEnvPath` | `"nativewind-env.d.ts"` | Path for the generated TypeScript declaration file that adds `className` types, resolved relative to your app folder (Metro's `projectRoot`) |
 
 You can override any option:
 
