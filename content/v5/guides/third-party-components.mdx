@@ -4,6 +4,8 @@ title: Styling Third Party Components
 
 Components that forward `className` to a supported React Native component can use Nativewind directly. Components that consume only a `style` prop or require individual style values as props need an explicit [styled](/v5/api/styled) wrapper.
 
+`react-native-safe-area-context` and `react-native-svg` components accept `className` without a wrapper when `globalClassNamePolyfill` is enabled, which is the default. See [withNativewind](/v5/api/with-nativewind#react-native-svg) for the SVG details.
+
 ## Map className to styles
 
 ```tsx

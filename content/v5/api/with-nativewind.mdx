@@ -33,7 +33,7 @@ See [Dynamic Themes](/v5/guides/themes) for provider examples.
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `globalClassNamePolyfill` | `true` | Enables the babel transform that rewrites imports to add `className` support to all React Native components |
+| `globalClassNamePolyfill` | `true` | Rewrites imports to add `className` support to all React Native components, `react-native-safe-area-context` and `react-native-svg`. Pass `"no-svg"` to leave `react-native-svg` unchanged |
 | `typescriptEnvPath` | `"nativewind-env.d.ts"` | Path for the generated TypeScript declaration file that adds `className` types |
 
 You can override any option:
@@ -42,6 +42,29 @@ You can override any option:
 module.exports = withNativewind(config, {
   globalClassNamePolyfill: false,
   typescriptEnvPath: "custom-env.d.ts",
+});
+```
+
+## react-native-svg
+
+With `globalClassNamePolyfill` enabled, imports from `react-native-svg` resolve to wrapped components that accept `className`:
+
+```tsx
+import Svg, { Circle, Rect } from "react-native-svg";
+
+<Svg className="size-12 text-red-500" viewBox="0 0 24 24">
+  <Circle className="fill-current" cx="12" cy="12" r="10" />
+  <Rect className="w-4 h-4 fill-blue-500" />
+</Svg>;
+```
+
+`Svg` receives `color` as a prop, so `fill-current` and `stroke-current` follow its text color. `Rect`, `Image`, `Use`, `ForeignObject` and `Mask` receive `width` and `height` as props. Elements without a `className` prop render the original component, so libraries such as Lucide and chart packages keep working unchanged.
+
+The wrapped components are function components. Code that checks `instanceof Svg` or subclasses an SVG component needs the originals. To keep the polyfill for React Native components but leave `react-native-svg` untouched:
+
+```tsx title="metro.config.js"
+module.exports = withNativewind(config, {
+  globalClassNamePolyfill: "no-svg",
 });
 ```
 
