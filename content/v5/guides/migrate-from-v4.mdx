@@ -98,7 +98,7 @@ Remove legacy `@cssInterop` or `@react-native` configuration after translating i
 
 Props such as `placeholderClassName`, `indicatorClassName`, `presentationClassName`, `cssInterop` and StatusBar `className` no longer have declarations for unsupported v5 mappings. Use native props or explicit supported wrappers. TextInput supports `className="placeholder:text-gray-500"`.
 
-Shadows now use React Native `boxShadow`, and animations use Reanimated CSS animations. Compare the affected screens with your baseline. See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for value and platform limits, including the known Android animation cancellation issue.
+Shadows now use React Native `boxShadow`, and animations use Reanimated CSS animations. Letter spacing utilities (`tracking-*`) use Tailwind 4's `em` values, resolved against each element's font size, so text can render tighter or looser than in v4. Safe area utilities such as `p-safe` resolve device insets through the `nativewind/theme` stylesheet and can add padding where v4 applied none, for example in Android edge-to-edge layouts; remove any fixed padding you added to compensate. Compare the affected screens with your baseline. See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for value and platform limits, including the known Android animation cancellation issue.
 
 ## 6. Verify and recover
 

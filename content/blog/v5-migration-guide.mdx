@@ -257,6 +257,18 @@ Nativewind has switched from using a custom animation engine to Reanimated CSS a
 
 Line height numeric values are parsed as if they had the `em` unit. Previously they were parsed as a unit-less value. To migrate, simply divide the old value by the font-size.
 
+### Letter Spacing
+
+Tailwind v4 defines `tracking-*` values in `em` (for example, `tracking-tight` is `-0.025em`), and Nativewind v5 resolves them against each element's font size. Text that uses these utilities can render noticeably tighter or looser than in v4: `tracking-tight` on a 30px heading reduces each character's advance by 0.75px. Compare headings and other text that uses `tracking-*` against your v4 screens.
+
+### Safe Area Insets
+
+Safe area utilities such as `p-safe`, `pt-safe` and `pb-safe` now come from the `tailwindcss-safe-area` plugin that `@import "nativewind/theme"` includes, and they resolve the device's `env(safe-area-inset-*)` values at runtime. Screens that use them can gain top and bottom padding where v4 applied none, for example in Android edge-to-edge layouts. If you added fixed padding to work around missing insets in v4, remove it to avoid doubled spacing.
+
+### `shadow-*`
+
+The `shadow-*` classes now use `boxShadow` style. Previously they used `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`. There may be a visual difference.
+
 ### rem
 
 `rem` is no longer exported and cannot be changed at runtime. If you require Tailwind CSS to dynamically change values, you should update your theme to use a CSS variable instead of `rem`.
@@ -305,10 +317,6 @@ By default `styled()` enables the transform globally for that component, but thi
 ```jsx
 const MyComponent = styled(View, { className: 'style'}, { global: false })
 ```
-
-### `shadow-*`
-
-The `shadow-*` classes now use `boxShadow` style. Previously they used `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`. There may be a visual difference.
 
 ## Native Functions → CSS Functions
 
