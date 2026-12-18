@@ -302,21 +302,23 @@ The move to import rewrites is driven by a broader shift in the React Native eco
 
 ## `cssInterop` / `remapProps` → Replaced by `styled()`
 
-The `cssInterop` and `remapProps` APIs are deprecated and replaced with a unified `styled` API. It accepts the same options as `cssInterop`/`remapProps` and returns the same component. The `remapProps` mode is available via a new 3rd parameter:
+Nativewind v5 does not export `cssInterop` or `remapProps`. Use the unified [`styled`](/v5/api/styled) API instead. It accepts the same mapping options, but it returns a new wrapper component and leaves the original unchanged, so render the wrapper:
 
 ```jsx
-// Same as cssInterop()
-styled(View, { className: 'style'})
+// Replaces cssInterop(View, { className: 'style' })
+const StyledView = styled(View, { className: 'style' })
 
-// Same as remapProps()
-styled(View, { className: 'style'}, { passThrough: true })
+<StyledView className="bg-blue-500 p-4" />
 ```
 
-By default `styled()` enables the transform globally for that component, but this can be disabled by setting `global` to false:
+For a wrapper that forwards class names to another styled component, as `remapProps` did, pass `{ passThrough: true }` as the third argument:
 
 ```jsx
-const MyComponent = styled(View, { className: 'style'}, { global: false })
+// Replaces remapProps(View, { className: 'style' })
+const PassThroughView = styled(View, { className: 'style' }, { passThrough: true })
 ```
+
+`styled()` does not register the original component globally, and it has no `global` option. Do not rename a v4 call and keep rendering the original component. See [Migrating cssInterop and remapProps](/v5/api/css-interop) for details.
 
 ## Native Functions → CSS Functions
 
