@@ -98,9 +98,83 @@ Remove legacy `@cssInterop` or `@react-native` configuration after translating i
 
 Props such as `placeholderClassName`, `indicatorClassName`, `presentationClassName`, `cssInterop` and StatusBar `className` no longer have declarations for unsupported v5 mappings. Use native props or explicit supported wrappers. TextInput supports `className="placeholder:text-gray-500"`.
 
-Shadows now use React Native `boxShadow`, and animations use Reanimated CSS animations. Letter spacing utilities (`tracking-*`) use Tailwind 4's `em` values, resolved against each element's font size, so text can render tighter or looser than in v4. Safe area utilities such as `p-safe` resolve device insets through the `nativewind/theme` stylesheet and can add padding where v4 applied none, for example in Android edge-to-edge layouts; remove any fixed padding you added to compensate. Compare the affected screens with your baseline. See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for value and platform limits, including the known Android animation cancellation issue.
+Shadows now use React Native `boxShadow` with Tailwind 4's values, so they look lighter than in v4. Animations use Reanimated CSS animations. Letter spacing utilities (`tracking-*`) use Tailwind 4's `em` values, resolved against each element's font size, so text can render tighter or looser than in v4. Safe area utilities such as `p-safe` resolve device insets through the `nativewind/theme` stylesheet and can add padding where v4 applied none, for example in Android edge-to-edge layouts; remove any fixed padding you added to compensate. Compare the affected screens with your baseline. See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for value and platform limits, including the known Android animation cancellation issue.
 
-## 6. Verify and recover
+## 6. Check for changed styles
+
+These changes don't cause build errors, so look for them in your classes and on screen.
+
+### Breakpoints are narrower
+
+Tailwind 4 defines breakpoints in `rem`, and `rem` defaults to `14` on native. Each one now starts at a smaller width than in v4:
+
+| Variant | v4 | v5 on native |
+| --- | --- | --- |
+| `sm:` | 640 | 560 |
+| `md:` | 768 | 672 |
+| `lg:` | 1024 | 896 |
+| `xl:` | 1280 | 1120 |
+| `2xl:` | 1536 | 1344 |
+
+`max-*` variants and `container` change with them. To keep the v4 widths, define the breakpoints in `px`:
+
+```css title="global.css"
+@theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+```
+
+### Platform variants win over `dark:` and breakpoints
+
+In v4, `dark:` and breakpoint variants won over `ios:`, `android:` and `native:`. In v5 it's the other way round. In dark mode on iOS, `dark:bg-black ios:bg-white` was black in v4 and is white in v5. Stack the variants to get the v4 result:
+
+```tsx
+<View className="dark:bg-black ios:bg-white ios:dark:bg-black" />
+```
+
+### Every stacked variant must match
+
+V4 only checked the innermost variant, so `ios:dark:bg-black` also applied on Android, and `md:dark:bg-black` applied on phones. V5 needs all of them to match.
+
+### Variants that always applied in v4
+
+`rtl:`, `first:`, `last:`, `odd:` and `even:` applied to every element in v4. In v5, `rtl:` follows the layout direction. The other four never apply on native, so set those classes from the item's index.
+
+### Two classes for the same property
+
+When two classes without variants set the same property, Tailwind 4's stylesheet order decides, and it can differ from Tailwind 3's. `opacity-100 opacity-25` was `0.25` in v4 and is `1` in v5. Remove the class you don't want.
+
+### Renamed and changed utilities
+
+| v4 | v5 |
+| --- | --- |
+| `shadow-sm`, `shadow` | `shadow-xs`, `shadow-sm` |
+| `rounded-sm`, `rounded` | `rounded-xs`, `rounded-sm` |
+| `elevation-sm`, `elevation` | `elevation-xs`, `elevation-sm` |
+| `ring` (3px, blue) | `ring-3 ring-blue-500/50`. `ring` is now 1px in the text color |
+| `text-[--brand]`, `bg-[--brand]` | `text-(--brand)`, `bg-(--brand)`. The old form does nothing |
+| `{}-[prop]:` | `@map/prop:` |
+
+The default color palette also changed, and `font-mono` is Menlo on iOS instead of Courier New.
+
+### Removed utilities
+
+| v4 | Use instead |
+| --- | --- |
+| `pointer-events-box-none`, `pointer-events-box-only` | The `pointerEvents` prop |
+| `border-hairline` | `@utility border-hairline { border-width: hairlineWidth(); }` |
+| `elevation-[3]` | A theme value, such as `--elevation-card: 3` for `elevation-card` |
+| `ripple-bordered`, `ripple-transparent` | The `android_ripple` prop |
+| `pt-safe-or-0.5` and other fractional or `px` `*-safe-or-*` | A whole number, such as `pt-safe-or-1` |
+| `windows:`, `macos:` | A [`@custom-variant`](/v5/customization/theme#custom-variants) |
+
+`colorScheme`, `useSafeAreaEnv`, `StyleSheet` and `createInteropElement` are no longer exported from `nativewind`.
+
+## 7. Verify and recover
 
 Restart Metro with `npx expo start --clear`. Rebuild native apps when native dependencies or configuration change. Run typechecks and production bundles, then compare actual rendering and interactions on every supported platform. Include theme override and system restoration, mappings, text entry, navigation and animations.
 

@@ -263,9 +263,23 @@ Tailwind v4 defines `tracking-*` values in `em` (for example, `tracking-tight` i
 
 Safe area utilities such as `p-safe`, `pt-safe` and `pb-safe` now come from the `tailwindcss-safe-area` plugin that `@import "nativewind/theme"` includes, and they resolve the device's `env(safe-area-inset-*)` values at runtime. Screens that use them can gain top and bottom padding where v4 applied none, for example in Android edge-to-edge layouts. If you added fixed padding to work around missing insets in v4, remove it to avoid doubled spacing.
 
+### Breakpoints
+
+Tailwind v4 defines breakpoints in `rem`, and `rem` defaults to `14` on native, so they start at smaller widths than in v4. For example, `md:` starts at 672 instead of 768. To keep the old widths, [define the breakpoints in `px`](/v5/guides/migrate-from-v4#breakpoints-are-narrower).
+
+### Variants
+
+- `ios:`, `android:` and `native:` now win over `dark:` and breakpoints. In v4 it was the other way round. Add a stacked variant such as `ios:dark:` where you relied on the old order.
+- Stacked variants apply only when every condition matches. V4 only checked the innermost one.
+- `rtl:` now follows the layout direction. `first:`, `last:`, `odd:` and `even:` never apply on native. In v4 all five always applied.
+
+### Removed Utilities
+
+Some v4 utilities no longer exist, including `pointer-events-box-none`, `border-hairline` and `elevation-[n]`. See [the full list and replacements](/v5/guides/migrate-from-v4#removed-utilities).
+
 ### `shadow-*`
 
-The `shadow-*` classes now use `boxShadow` style. Previously they used `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`. There may be a visual difference.
+The `shadow-*` classes now use `boxShadow` style. Previously they used `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`. They use Tailwind 4's values, which are lighter than v4's. Tailwind 4 also renamed the scale: `shadow-sm` is now `shadow-xs`, and `shadow` is now `shadow-sm`.
 
 ### rem
 
