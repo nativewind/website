@@ -7,7 +7,7 @@ export default function HeroSectionBanner() {
       {/* [mask-image:linear-gradient(to_right,transparent,red_1rem,red_calc(100%-1rem),transparent)] */}
       <div className="pb-4 pt-6 md:pb-2 md:pt-4 px-4 w-full flex flex-wrap gap-2 lg:justify-center items-center border-b dark:border-fd-primary/30 border-fd-primary border-dashed">
         <BannerLights />
-        Pre-release v5 of Nativewind is now available!
+        Nativewind v5 is now available!
         <div className="flex flex-wrap gap-2 items-center">
           <Link
             href="/v5/"

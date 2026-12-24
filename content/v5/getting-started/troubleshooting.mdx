@@ -4,7 +4,7 @@ title: Troubleshooting
 
 ## Check versions and restart
 
-The release candidate requires `nativewind@5.0.0-rc.3` and `react-native-css@4.0.0-rc.2` together. Check the resolved versions in your lockfile or with `npm ls nativewind react-native-css`. Use the equivalent command for your package manager.
+Nativewind v5 requires `nativewind@5.0.0` and `react-native-css@4.0.0` together. Check the resolved versions in your lockfile or with `npm ls nativewind react-native-css`. Use the equivalent command for your package manager.
 
 After changing dependencies or configuration, restart Metro:
 
@@ -30,7 +30,7 @@ On web, use the split theme, preflight and unlayered utility imports from the in
 
 ## Legacy configuration errors
 
-The RC rejects `@cssInterop`, `@react-native` configuration and qualified native root selectors such as `:root.dark`. Follow [Upgrade a v5 preview](/v5/guides/migrate-from-preview) to translate their intent. Do not suppress these errors.
+V5 rejects `@cssInterop`, `@react-native` configuration and qualified native root selectors such as `:root.dark`. Follow [Upgrade a v5 pre-release](/v5/guides/migrate-from-preview) to translate their intent. Do not suppress these errors.
 
 `verifyInstallation`, `cssInterop` and `remapProps` are not Nativewind v5 exports. Use [styled](/v5/api/styled) for component mapping and verify a visible styled element instead of calling the v4 installation helper.
 
@@ -50,4 +50,4 @@ Adding a TypeScript declaration does not create a runtime mapping. Use supported
 
 Apply text colors to Text components rather than expecting them to cascade through View. Native `px` values become density independent points, and the default native `rem` is 14. Compare intended layouts on each supported platform.
 
-Check the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for platform limits. When reporting an issue, include exact package versions, Expo SDK, platform and OS, development or release mode, configuration, expected and actual behavior, and a minimal reproduction. Note whether direct React Native or Reanimated reproduces it.
+Check the [compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for platform limits. When reporting an issue, include exact package versions, Expo SDK, platform and OS, development or release mode, configuration, expected and actual behavior, and a minimal reproduction. Note whether direct React Native or Reanimated reproduces it.

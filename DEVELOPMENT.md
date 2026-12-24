@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-The Nativewind documentation site serves both v4.2.7 (stable) and v5 (release candidate) documentation. Built with Next.js 15 and Fumadocs.
+The Nativewind documentation site serves both v4.2.7 and v5 (latest) documentation. Built with Next.js 15 and Fumadocs.
 
 - **V4 docs** at `/docs/` — sourced from `content/docs/`
 - **V5 docs** at `/v5/` — sourced from `content/v5/`
@@ -118,7 +118,7 @@ The indices, full exports and copy buttons all use the same documentation source
 
 The exporter supports the data expressions and components used by this repository. It deliberately fails on unknown components or JavaScript expressions instead of silently dropping guidance. When introducing a component, add its Markdown representation and a regression case to `tests/llm-markdown.test.ts`. Run `pnpm test:llm` and `pnpm build`; check rendered pages and copy buttons if UI components changed. Legacy `.md` files are included in those checks.
 
-Keep v4 and v5 installation advice separate. Use the pinned pair from the RC installation page for v5; do not copy current Tailwind CSS v4 links into the stable Tailwind CSS v3 docs. The application migration skills are maintained in [nativewind/nativewind](https://github.com/nativewind/nativewind/tree/main/skills), alongside release setup and measured compatibility records.
+Keep v4 and v5 installation advice separate. Use the pinned pair from the v5 installation page; do not copy current Tailwind CSS v4 links into the v4 docs, which use Tailwind CSS v3. The application migration skills are maintained in [nativewind/nativewind](https://github.com/nativewind/nativewind/tree/main/skills), alongside release setup and measured compatibility records.
 
 ## Common Pitfalls
 

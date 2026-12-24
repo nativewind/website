@@ -25,7 +25,7 @@ export function getLLMIndex(pages: Page[], version: 'docs' | 'v5') {
   ].filter((prefix) => !knownSections.has(prefix));
   for (const prefix of otherSections) sections.push([prefix, prefix]);
   const lines = [
-    `# Nativewind ${version === 'docs' ? 'v4' : 'v5 RC'}`,
+    `# Nativewind ${version === 'docs' ? 'v4' : 'v5'}`,
     '',
     overview?.data.description ?? '',
     '',

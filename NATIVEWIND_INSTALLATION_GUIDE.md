@@ -38,27 +38,27 @@ Install `nativewind` and its peer dependencies: `tailwindcss`, `react-native-css
 
 **Expo CLI (Recommended for Expo projects):**
 ```bash
-npx expo install nativewind@preview react-native-css@latest react-native-reanimated react-native-safe-area-context
+npx expo install nativewind@5.0.0 react-native-css@4.0.0 react-native-reanimated react-native-safe-area-context
 ```
 
 **npm:**
 ```bash
-npm install nativewind@preview react-native-css@latest react-native-reanimated react-native-safe-area-context
+npm install nativewind@5.0.0 react-native-css@4.0.0 react-native-reanimated react-native-safe-area-context
 ```
 
 **yarn:**
 ```bash
-yarn add nativewind@preview react-native-css@latest react-native-reanimated react-native-safe-area-context
+yarn add nativewind@5.0.0 react-native-css@4.0.0 react-native-reanimated react-native-safe-area-context
 ```
 
 **pnpm:**
 ```bash
-pnpm install nativewind@preview react-native-css@latest react-native-reanimated react-native-safe-area-context
+pnpm install nativewind@5.0.0 react-native-css@4.0.0 react-native-reanimated react-native-safe-area-context
 ```
 
 **bun:**
 ```bash
-bun install nativewind@preview react-native-css@latest react-native-reanimated react-native-safe-area-context
+bun install nativewind@5.0.0 react-native-css@4.0.0 react-native-reanimated react-native-safe-area-context
 ```
 
 ### Step 2: Install Tailwind CSS and PostCSS
@@ -289,7 +289,7 @@ If you see styled text centered on a white background, Nativewind is working cor
 
 ---
 
-**Version:** Nativewind v5 Preview  
+**Version:** Nativewind v5  
 **Compatible with:** Expo SDK 54+  
 **Last Updated:** 2025
 
