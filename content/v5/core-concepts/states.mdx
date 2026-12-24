@@ -71,6 +71,14 @@ The `selection:` and `placeholder:` modifiers style text selection and placehold
 />
 ```
 
+## Structural Variants
+
+`first:`, `last:`, `odd:` and `even:` are not supported on native, and their styles never apply. Set the class from the item's index instead:
+
+```tsx
+<View className={index === 0 ? "pt-0" : "pt-4"} />
+```
+
 ## Data Attribute Selectors
 
 Nativewind supports `[data-*]` attribute selectors, allowing you to style components based on data attributes:
