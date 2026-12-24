@@ -20,7 +20,7 @@ export default function FooterSection() {
 
             <div className="flex flex-col gap-3 text-sm">
               <b className="text-fd-foreground font-semibold mt-2">Learn</b>
-              <Link className="hover:decoration-fd-primary hover:underline-offset-2 hover:text-fd-foreground decoration-transparent underline duration-300" href="/docs">Documentation</Link>
+              <Link className="hover:decoration-fd-primary hover:underline-offset-2 hover:text-fd-foreground decoration-transparent underline duration-300" href="/v5">Documentation</Link>
               <Link className="hover:decoration-fd-primary hover:underline-offset-2 hover:text-fd-foreground decoration-transparent underline duration-300" href="/#showcase">Showcase</Link>
               <Link className="hover:decoration-fd-primary hover:underline-offset-2 hover:text-fd-foreground decoration-transparent underline duration-300" href="/resources">Resources</Link>
               <Link className="hover:decoration-fd-primary hover:underline-offset-2 hover:text-fd-foreground decoration-transparent underline duration-300" href="/blog">Blog</Link>
