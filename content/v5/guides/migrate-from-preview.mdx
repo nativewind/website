@@ -12,9 +12,9 @@ Preserve your source, manifests, lockfile and configuration, and capture working
 npm install --save-exact nativewind@5.0.0-rc.3 react-native-css@4.0.0-rc.2
 ```
 
-The release candidate requires this exact engine version. Keep working Tailwind 4, PostCSS and `withNativewind` configuration. Use the [split Tailwind imports](/v5/getting-started/installation) with unlayered utilities for React Native Web. Expo 57 requires a discovered PostCSS filename such as `postcss.config.mjs`, not `postcss.config.cjs`.
+The release candidate requires this exact engine version. Keep working Tailwind 4, PostCSS and `withNativewind` configuration. Use the [split Tailwind imports](/v5/getting-started/installation) with unlayered utilities for React Native Web. Expo needs a PostCSS filename it discovers, such as `postcss.config.mjs`, not `postcss.config.cjs`.
 
-Expo 57.0.22 with React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Worklets 0.10.1 is the tested target. An older SDK upgrade needs separate verification.
+Expo 58.1.0 with React Native 0.88.1, React 19.3.0, Reanimated 4.7.1 and Worklets 0.13.0 is the tested target. An older SDK upgrade needs separate verification.
 
 ## Check changed contracts
 
@@ -46,6 +46,6 @@ The [skill](https://github.com/nativewind/nativewind/tree/main/skills/nativewind
 
 Restart Metro after replacing the engine. Rebuild if native dependencies or configuration change. Check dependency alignment, types, production bundles and actual screens on each supported platform, including input, navigation, themes and animations. On the tested native target, `Appearance.setColorScheme("unspecified")` restores system appearance after an override.
 
-See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for platform limits. Android animation cancellation has a known upstream issue. Keep unavailable checks marked as pending.
+See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for platform limits. Keep unavailable checks marked as pending.
 
 To revert, restore only this migration's source, manifest, lockfile and configuration changes from the snapshot, reinstall, and rebuild if needed.

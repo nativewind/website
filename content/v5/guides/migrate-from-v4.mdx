@@ -10,7 +10,7 @@ import { CopyMigrationButton } from "@/components/copy-migration-button";
 
 This guide targets Nativewind 5.0.0-rc.3 and react-native-css 4.0.0-rc.2 from Nativewind v4, including v4.2.7. V4 remains stable and uses Tailwind CSS 3. If you are already on v5 preview.4, follow [Upgrade a v5 preview](/v5/guides/migrate-from-preview).
 
-The RC was tested with Expo 57.0.22, React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Worklets 0.10.1. Upgrade and verify an older Expo SDK separately. Do not force native dependency versions just to satisfy a styling migration.
+The RC was tested with Expo 58.1.0, React Native 0.88.1, React 19.3.0, Reanimated 4.7.1 and Worklets 0.13.0. Upgrade and verify an older Expo SDK separately. Do not force native dependency versions just to satisfy a styling migration.
 
 NativewindUI v4 components should remain on Nativewind v4. Use their supported v4 setup instead of partially converting them to v5.
 
@@ -71,7 +71,7 @@ Create or update `postcss.config.mjs`, preserving unrelated plugins:
 export default { plugins: { "@tailwindcss/postcss": {} } };
 ```
 
-Expo 57 does not discover `postcss.config.cjs`. Follow the installation guide to pin lightningcss 1.30.1 through your package manager's overrides or resolutions.
+Expo does not discover `postcss.config.cjs`. Follow the installation guide to pin lightningcss 1.30.1 through your package manager's overrides or resolutions.
 
 ## 4. Update Babel, Metro and TypeScript
 
@@ -90,7 +90,7 @@ Wrap your existing Metro config rather than discarding custom resolvers. The v4 
 
 Use [styled](/v5/api/styled) for components that need explicit mapping. The RC does not export `cssInterop` or `remapProps` from Nativewind. Do not mechanically rename those functions: `styled` returns a wrapper that must be used, and prop destinations and precedence need to be checked. There is no `global` option. `nativeStyleMapping` is the current mapping option; `nativeStyleToProp` remains a deprecated alias.
 
-For native theme overrides, use `Appearance.setColorScheme("dark")` or `"light"`. On the Expo 57 target, `"unspecified"` restores system appearance. Set `expo.userInterfaceStyle` to `"automatic"`. Preserve any custom browser theme selection separately. See [Dark Mode](/v5/core-concepts/dark-mode).
+For native theme overrides, use `Appearance.setColorScheme("dark")` or `"light"`. `"unspecified"` restores system appearance. Set `expo.userInterfaceStyle` to `"automatic"`. Preserve any custom browser theme selection separately. See [Dark Mode](/v5/core-concepts/dark-mode).
 
 Prefer [VariableContextProvider](/v5/guides/themes) for runtime variables and exclude variables that must remain dynamic from compiler inlining. Cross platform lengths need units, for example `"80px"`. `vars()`, the Nativewind color scheme hook and `useUnstableNativeVariable` remain available; deprecated does not mean removed.
 
@@ -98,7 +98,7 @@ Remove legacy `@cssInterop` or `@react-native` configuration after translating i
 
 Props such as `placeholderClassName`, `indicatorClassName`, `presentationClassName`, `cssInterop` and StatusBar `className` no longer have declarations for unsupported v5 mappings. Use native props or explicit supported wrappers. TextInput supports `className="placeholder:text-gray-500"`.
 
-Shadows now use React Native `boxShadow` with Tailwind 4's values, so they look lighter than in v4. Animations use Reanimated CSS animations. Letter spacing utilities (`tracking-*`) use Tailwind 4's `em` values, resolved against each element's font size, so text can render tighter or looser than in v4. Safe area utilities such as `p-safe` resolve device insets through the `nativewind/theme` stylesheet and can add padding where v4 applied none, for example in Android edge-to-edge layouts; remove any fixed padding you added to compensate. Compare the affected screens with your baseline. See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for value and platform limits, including the known Android animation cancellation issue.
+Shadows now use React Native `boxShadow` with Tailwind 4's values, so they look lighter than in v4. Animations use Reanimated CSS animations. Letter spacing utilities (`tracking-*`) use Tailwind 4's `em` values, resolved against each element's font size, so text can render tighter or looser than in v4. Safe area utilities such as `p-safe` resolve device insets through the `nativewind/theme` stylesheet and can add padding where v4 applied none, for example in Android edge-to-edge layouts; remove any fixed padding you added to compensate. Compare the affected screens with your baseline. See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for value and platform limits.
 
 ## 6. Check for changed styles
 

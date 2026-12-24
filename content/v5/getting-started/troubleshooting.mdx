@@ -12,11 +12,11 @@ After changing dependencies or configuration, restart Metro:
 npx expo start --clear
 ```
 
-Rebuild native apps when native dependencies change. The tested target is Expo 57.0.22 with React Native 0.86.3, Reanimated 4.5.1 and Worklets 0.10.1. Align native packages with Expo rather than bypassing peer errors.
+Rebuild native apps when native dependencies change. The tested target is Expo 58.1.0 with React Native 0.88.1, Reanimated 4.7.1 and Worklets 0.13.0. Align native packages with Expo rather than bypassing peer errors.
 
 ## Build succeeds but styles are missing
 
-V5 compiles Tailwind 4 through `@tailwindcss/postcss`. Expo 57 discovers `postcss.config.js` or `postcss.config.mjs`, but not `postcss.config.cjs`. Check the [installation guide](/v5/getting-started/installation), root CSS import and Tailwind source discovery.
+V5 compiles Tailwind 4 through `@tailwindcss/postcss`. Expo discovers `postcss.config.js` or `postcss.config.mjs`, but not `postcss.config.cjs`. Check the [installation guide](/v5/getting-started/installation), root CSS import and Tailwind source discovery.
 
 For an isolated Tailwind check using the same tested version:
 
@@ -40,7 +40,7 @@ Use `VariableContextProvider` with its `value` prop. Preserve dynamic variables 
 
 ## Theme changes do not apply
 
-Install `expo-system-ui`, set `expo.userInterfaceStyle` to `"automatic"`, and rebuild for native configuration changes. On the tested Expo 57 target, `Appearance.setColorScheme("unspecified")` restores system appearance. Browser manual theme controls need separate configuration. See [Dark Mode](/v5/core-concepts/dark-mode).
+Install `expo-system-ui`, set `expo.userInterfaceStyle` to `"automatic"`, and rebuild for native configuration changes. `Appearance.setColorScheme("unspecified")` restores system appearance. Browser manual theme controls need separate configuration. See [Dark Mode](/v5/core-concepts/dark-mode).
 
 ## Unsupported component props
 
@@ -50,4 +50,4 @@ Adding a TypeScript declaration does not create a runtime mapping. Use supported
 
 Apply text colors to Text components rather than expecting them to cascade through View. Native `px` values become density independent points, and the default native `rem` is 14. Compare intended layouts on each supported platform.
 
-Check the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md), including the Android animation cancellation limitation. When reporting an issue, include exact package versions, Expo SDK, platform and OS, development or release mode, configuration, expected and actual behavior, and a minimal reproduction. Note whether direct React Native or Reanimated reproduces it.
+Check the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for platform limits. When reporting an issue, include exact package versions, Expo SDK, platform and OS, development or release mode, configuration, expected and actual behavior, and a minimal reproduction. Note whether direct React Native or Reanimated reproduces it.
