@@ -23,6 +23,14 @@ Expo 57.0.22 with React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Workle
 3. Unsupported prop declarations were removed: `placeholderClassName`, `indicatorClassName`, `presentationClassName`, `cssInterop` and StatusBar `className`. Use supported native props or [styled mappings](/v5/api/styled). TextInput placeholder color uses `placeholder:` utilities.
 4. Recheck workarounds for line height, ripple, corner styling and prop mappings against the RC before removing them.
 5. If you are on a preview, rc.0 or rc.1, review the [rc.2 breaking changes](https://github.com/nativewind/nativewind/releases/tag/5.0.0-rc.2). They cover variables that no longer reach children, transform order, `py-*` and `px-*` on Android TextInput, and `placeholder:` and `selection:` order. The `nativewind-v5-rc2` skill finds affected code.
+6. If you are on rc.2 or earlier, check these on native:
+   - A later padding, margin, inset, border, radius or gap class now replaces an earlier one for a single side. `pl-4 md:px-0` has no left padding from `md:` up. Before, it kept `pl-4`.
+   - `origin-*`, `mix-blend-*`, `text-start`, `text-end` and `bg-gradient-to-*` did nothing before and now apply.
+   - `ring-*` without a color, and other uses of `currentcolor`, are black, or white in dark mode, when no ancestor sets a text color. Before, they used the platform's label color.
+   - `transition` and `transition-colors` also animate border colors set for one side.
+   - `--font-sans`, `--font-serif` and `--font-mono` set in `@theme` now replace Nativewind's defaults.
+
+See the [Nativewind](https://github.com/nativewind/nativewind/releases) and [react-native-css](https://github.com/nativewind/react-native-css/releases) release notes for the full list, including changes that only affect custom CSS.
 
 `vars()`, the deprecated Nativewind color scheme hook, `useUnstableNativeVariable` and the `nativeStyleToProp` alias are still available. They do not need to be replaced just to update the RC.
 
