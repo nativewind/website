@@ -9,10 +9,10 @@ This guide covers Nativewind 5.0.0-preview.4 with react-native-css 3.0.7 to the 
 Preserve your source, manifests, lockfile and configuration, and capture working screens before updating. Use your existing package manager. For npm:
 
 ```bash
-npm install --save-exact nativewind@5.0.0-rc.0 react-native-css@3.1.0-rc.0
+npm install --save-exact nativewind@5.0.0-rc.3 react-native-css@4.0.0-rc.2
 ```
 
-RC0 requires the exact engine candidate. Keep working Tailwind 4, PostCSS and `withNativewind` configuration. Use the [split Tailwind imports](/v5/getting-started/installation) with unlayered utilities for React Native Web. Expo 57 requires a discovered PostCSS filename such as `postcss.config.mjs`, not `postcss.config.cjs`.
+The release candidate requires this exact engine version. Keep working Tailwind 4, PostCSS and `withNativewind` configuration. Use the [split Tailwind imports](/v5/getting-started/installation) with unlayered utilities for React Native Web. Expo 57 requires a discovered PostCSS filename such as `postcss.config.mjs`, not `postcss.config.cjs`.
 
 Expo 57.0.22 with React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Worklets 0.10.1 is the tested target. An older SDK upgrade needs separate verification.
 
@@ -22,6 +22,7 @@ Expo 57.0.22 with React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Workle
 2. Qualified root selectors such as `:root.dark` are rejected on native. Use `prefers-color-scheme` media queries. Preserve custom browser selectors separately.
 3. Unsupported prop declarations were removed: `placeholderClassName`, `indicatorClassName`, `presentationClassName`, `cssInterop` and StatusBar `className`. Use supported native props or [styled mappings](/v5/api/styled). TextInput placeholder color uses `placeholder:` utilities.
 4. Recheck workarounds for line height, ripple, corner styling and prop mappings against the RC before removing them.
+5. If you are on a preview, rc.0 or rc.1, review the [rc.2 breaking changes](https://github.com/nativewind/nativewind/releases/tag/5.0.0-rc.2). They cover variables that no longer reach children, transform order, `py-*` and `px-*` on Android TextInput, and `placeholder:` and `selection:` order. The `nativewind-v5-rc2` skill finds affected code.
 
 `vars()`, the deprecated Nativewind color scheme hook, `useUnstableNativeVariable` and the `nativeStyleToProp` alias are still available. They do not need to be replaced just to update the RC.
 

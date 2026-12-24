@@ -4,7 +4,7 @@ title: Troubleshooting
 
 ## Check versions and restart
 
-RC0 requires `nativewind@5.0.0-rc.0` and `react-native-css@3.1.0-rc.0` together. Check the resolved versions in your lockfile or with `npm ls nativewind react-native-css`. Use the equivalent command for your package manager.
+The release candidate requires `nativewind@5.0.0-rc.3` and `react-native-css@4.0.0-rc.2` together. Check the resolved versions in your lockfile or with `npm ls nativewind react-native-css`. Use the equivalent command for your package manager.
 
 After changing dependencies or configuration, restart Metro:
 
@@ -32,7 +32,7 @@ On web, use the split theme, preflight and unlayered utility imports from the in
 
 The RC rejects `@cssInterop`, `@react-native` configuration and qualified native root selectors such as `:root.dark`. Follow [Upgrade a v5 preview](/v5/guides/migrate-from-preview) to translate their intent. Do not suppress these errors.
 
-`verifyInstallation`, `cssInterop` and `remapProps` are not Nativewind RC0 exports. Use [styled](/v5/api/styled) for component mapping and verify a visible styled element instead of calling the v4 installation helper.
+`verifyInstallation`, `cssInterop` and `remapProps` are not Nativewind v5 exports. Use [styled](/v5/api/styled) for component mapping and verify a visible styled element instead of calling the v4 installation helper.
 
 ## Runtime variables do not update
 
