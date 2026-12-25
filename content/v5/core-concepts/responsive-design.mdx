@@ -28,11 +28,23 @@ Tailwind 4 defines breakpoints in `rem`. Because `rem` defaults to `14` on nativ
 | `xl:` | 1120 | 1280 |
 | `2xl:` | 1344 | 1536 |
 
-To use the same widths everywhere, define them in `px`:
+To use the same widths everywhere, align the font size `rem` on web and native:
+
+```css title="global.css"
+:root {
+  font-size: 16px;
+}
+```
+
+or define them in `px`:
 
 ```css title="global.css"
 @theme {
+  --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
 }
 ```
 
