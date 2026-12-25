@@ -44,7 +44,7 @@ test('installation exports expand partials and every package manager', async () 
       exact: version === 'v5',
       deps:
         version === 'v5'
-          ? ['nativewind@5.0.0-rc.0', 'react-native-css@3.1.0-rc.0']
+          ? ['nativewind@5.0.0', 'react-native-css@4.0.0']
           : [
               'nativewind@4.2.7',
               'react-native-reanimated',

@@ -57,7 +57,7 @@ import { vars } from "nativewind";
 function ThemedSection({ brandColor }) {
   return (
     <View style={vars({ "--brand-color": brandColor })}>
-      <Text className="text-[--brand-color]">Themed text</Text>
+      <Text className="text-(--brand-color)">Themed text</Text>
     </View>
   );
 }

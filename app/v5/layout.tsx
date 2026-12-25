@@ -51,11 +51,9 @@ export default function Layout({ children }: { children: ReactNode }) {
 
               <h1 className="text-lg flex items-center gap-2 font-bold">
                 Nativewind v5
-                <div className="opacity-50 font-mono text-sm">pre-release</div>
               </h1>
               <p className="text-sm text-fd-foreground/60">
-                This is a pre-release version of Nativewind. It is not intended
-                for production use.
+                The latest version of Nativewind, for Tailwind CSS v4.
               </p>
               <div className="flex justify-between flex-wrap gap-2">
                 <Link

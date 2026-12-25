@@ -24,13 +24,14 @@ hide_table_of_contents: false
 ---
 
 import { CopyMigrationButton } from "@/components/copy-migration-button";
+import { PackageInstall } from "@/components/package-install";
 
 <div className="mb-4">
   <CopyMigrationButton />
 </div>
 
 <Callout type="info">
-**Note:** Nativewind v5 is currently available in preview. You can install it with `nativewind@preview`.
+**Note:** Install the exact `nativewind` and `react-native-css` versions from the [installation guide](/v5/getting-started/installation); the two packages are released as a matched pair.
 </Callout>
 
 Welcome to the official upgrade guide for **Nativewind v5**. This release introduces several foundational changes that align Nativewind with the future of React Native while maintaining backward compatibility with the core API.
@@ -43,15 +44,19 @@ The simplest way to migrate from Nativewind v4 to v5 is to follow these steps:
 
 ### Step 1: Update Dependencies
 
-Install the new versions of required packages:
+Install the exact Nativewind and react-native-css pair together:
+
+<PackageInstall version="v5" expo={false} exact deps={["nativewind@5.0.0", "react-native-css@4.0.0"]} />
+
+Let Expo select compatible native dependencies:
 
 ```bash
-# Using Expo CLI (recommended)
-npx expo install nativewind@preview react-native-css@latest react-native-reanimated react-native-safe-area-context
-
-# Install Tailwind CSS v4 and PostCSS as dev dependencies
-npx expo install --dev tailwindcss @tailwindcss/postcss postcss
+npx expo install react-native-reanimated react-native-worklets react-native-safe-area-context expo-system-ui
 ```
+
+Install Tailwind CSS v4 and PostCSS as dev dependencies:
+
+<PackageInstall version="v5" expo={false} exact devDeps={["tailwindcss@4.1.12", "@tailwindcss/postcss@4.1.12", "postcss", "lightningcss@1.30.1"]} />
 
 ### Step 2: Update CSS File
 
@@ -217,24 +222,17 @@ Nativewind v5 uses internal features that depend on Reanimated v4+. Ensure your 
 
 Nativewind previously used a transient dependency on a library called `react-native-css-interop`. This library has been renamed to `react-native-css` and moved to a `peerDependency` and will require installation.
 
-Nativewind will no longer be tied to a specific version of `react-native-css` and the two libraries can be updated individually.
+Each Nativewind release requires an exact `react-native-css` version, so install and update the two packages together.
 
-## No Runtime Breaking Changes — But Some Deprecations
+## Deprecations
 
-Nativewind v5 preserves its existing API. Your usage of:
-
-- `className`
-- `styled`
-
-...will continue to work without modification.
-
-However, several features are being **deprecated** and will emit runtime warnings during development. These features will be **removed in a future major release**.
+Your `className` usage continues to work in v5. Some APIs are **deprecated** in favour of newer ones, for example `vars()` in favour of `VariableContextProvider`. Deprecated APIs do not emit runtime warnings; TypeScript and lint rules such as `@typescript-eslint/no-deprecated` flag them.
 
 <Callout type="warn">
 **Warning:** Deprecated features will continue to function in v5 but should be migrated away from as soon as possible.
 </Callout>
 
-However, there will be a number of breaking changes to how Nativewind functions and its configuration file that may affect you.
+There are also a number of breaking changes to how Nativewind functions and its configuration file that may affect you.
 
 ## Breaking Changes
 
@@ -257,17 +255,43 @@ Nativewind has switched from using a custom animation engine to Reanimated CSS a
 
 Line height numeric values are parsed as if they had the `em` unit. Previously they were parsed as a unit-less value. To migrate, simply divide the old value by the font-size.
 
+### Letter Spacing
+
+Tailwind v4 defines `tracking-*` values in `em` (for example, `tracking-tight` is `-0.025em`), and Nativewind v5 resolves them against each element's font size. Text that uses these utilities can render noticeably tighter or looser than in v4: `tracking-tight` on a 30px heading reduces each character's advance by 0.75px. Compare headings and other text that uses `tracking-*` against your v4 screens.
+
+### Safe Area Insets
+
+Safe area utilities such as `p-safe`, `pt-safe` and `pb-safe` now come from the `tailwindcss-safe-area` plugin that `@import "nativewind/theme"` includes, and they resolve the device's `env(safe-area-inset-*)` values at runtime. Screens that use them can gain top and bottom padding where v4 applied none, for example in Android edge-to-edge layouts. If you added fixed padding to work around missing insets in v4, remove it to avoid doubled spacing.
+
+### Breakpoints
+
+Tailwind v4 defines breakpoints in `rem`, and `rem` defaults to `14` on native, so they start at smaller widths than in v4. For example, `md:` starts at 672 instead of 768. To keep the old widths, [define the breakpoints in `px`](/v5/guides/migrate-from-v4#breakpoints-are-narrower).
+
+### Variants
+
+- `ios:`, `android:` and `native:` now win over `dark:` and breakpoints. In v4 it was the other way round. Add a stacked variant such as `ios:dark:` where you relied on the old order.
+- Stacked variants apply only when every condition matches. V4 only checked the innermost one.
+- `rtl:` now follows the layout direction. `first:`, `last:`, `odd:` and `even:` never apply on native. In v4 all five always applied.
+
+### Removed Utilities
+
+Some v4 utilities no longer exist, including `pointer-events-box-none`, `border-hairline` and `elevation-[n]`. See [the full list and replacements](/v5/guides/migrate-from-v4#removed-utilities).
+
+### `shadow-*`
+
+The `shadow-*` classes now use `boxShadow` style. Previously they used `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`. They use Tailwind 4's values, which are lighter than v4's. Tailwind 4 also renamed the scale: `shadow-sm` is now `shadow-xs`, and `shadow` is now `shadow-sm`.
+
 ### rem
 
 `rem` is no longer exported and cannot be changed at runtime. If you require Tailwind CSS to dynamically change values, you should update your theme to use a CSS variable instead of `rem`.
 
 ### Dynamic Mapping Modifier
 
-The dynamic mapping modifier has been renamed to `@prop`:
+The dynamic mapping modifier has been renamed to `@map`:
 
 ```diff
 - {}-[inputColor]:color-black
-+ @prop-[inputColor]:color-black
++ @map/inputColor:color-black
 ```
 
 ## JSX Transform → Replaced by Import Rewrites
@@ -284,37 +308,33 @@ import { View, Text } from 'react-native';
 </View>
 ```
 
-Now the `import` will be rewritten to `import { View, Text } from 'react-native-css/react-native'`
+Now the `import` will be rewritten to `import { View, Text } from 'react-native-css/components'`
 
 The move to import rewrites is driven by a broader shift in the React Native ecosystem of publishing compiled libraries. Nativewind previously took advantage that libraries were always compiled locally which allowed us to override the `jsxImportSource`. When libraries are compiled externally, their JSX is already transformed. The new shift to import rewrites is similar to how existing libraries such as `react-native-web` work.
 
 ## `cssInterop` / `remapProps` → Replaced by `styled()`
 
-The `cssInterop` and `remapProps` APIs are deprecated and replaced with a unified `styled` API. It accepts the same options as `cssInterop`/`remapProps` and returns the same component. The `remapProps` mode is available via a new 3rd parameter:
+Nativewind v5 does not export `cssInterop` or `remapProps`. Use the unified [`styled`](/v5/api/styled) API instead. It accepts the same mapping options, but it returns a new wrapper component and leaves the original unchanged, so render the wrapper:
 
 ```jsx
-// Same as cssInterop()
-styled(View, { className: 'style'})
+// Replaces cssInterop(View, { className: 'style' })
+const StyledView = styled(View, { className: 'style' })
 
-// Same as remapProps()
-styled(View, { className: 'style'}, { passThrough: true })
+<StyledView className="bg-blue-500 p-4" />
 ```
 
-By default `styled()` enables the transform globally for that component, but this can be disabled by setting `global` to false:
+For a wrapper that forwards class names to another styled component, as `remapProps` did, pass `{ passThrough: true }` as the third argument:
 
 ```jsx
-const MyComponent = styled(View, { className: 'style'}, { global: false })
+// Replaces remapProps(View, { className: 'style' })
+const PassThroughView = styled(View, { className: 'style' }, { passThrough: true })
 ```
 
-### `shadow-*`
-
-The `shadow-*` classes now use `boxShadow` style. Previously they used `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`. There may be a visual difference.
+`styled()` does not register the original component globally, and it has no `global` option. Do not rename a v4 call and keep rendering the original component. See [Migrating cssInterop and remapProps](/v5/api/css-interop) for details.
 
 ## Native Functions → CSS Functions
 
-The `nativewind/theme` export has been removed. You can now access these functions as CSS functions.
-
-If you are using the new Tailwind CSS v4 CSS config file, you are unable to import the `nativewind/theme` functions. These have been replaced with custom CSS.
+The JavaScript theme functions that v4 exported from `nativewind/theme` for `tailwind.config.js` have been removed. In v5, `nativewind/theme` is the stylesheet you import in Step 2, and these functions are available as CSS functions instead.
 
 ### `platformColor`
 
@@ -352,7 +372,7 @@ If you are using the new Tailwind CSS v4 CSS config file, you are unable to impo
 
 ```css
 @theme {
-  --spacing-doubleFontScale: calc(fontScale(2) * 2)
+  --spacing-doubleFontScale: calc(fontScale() * 2)
 }
 ```
 
@@ -400,24 +420,25 @@ Now use a media query that sets the platform as the media type:
 
 ### `pixelRatioSelect` / `fontScaleSelect`
 
-Now use a media query:
+Replace `pixelRatioSelect` with a `resolution` media query, which compares against the device pixel ratio:
 
 ```css
 @theme {
   --spacing-custom-pixel: 11;
-  --spacing-custom-font: 11;
 }
 
-@media (pixelRatio() > 2) {
+@media (resolution > 2dppx) {
   :root {
     --spacing-custom-pixel: 3;
   }
 }
+```
 
-@media (fontScale() > 2) {
-  :root {
-    --spacing-custom-font: 3;
-  }
+There is no font scale media feature, so `fontScaleSelect` has no media query equivalent. Scale a value with `fontScale()` instead:
+
+```css
+@theme {
+  --spacing-custom-font: calc(fontScale() * 11);
 }
 ```
 

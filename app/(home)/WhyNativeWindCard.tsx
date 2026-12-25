@@ -40,7 +40,7 @@ export default function WhyNativewindCard({
   title,
   number,
   visual,
-  href = '/docs',
+  href = '/v5',
   color,
 } : WhyNativewindCardProps) {
   return (

@@ -16,6 +16,26 @@ Tailwind's responsive variants (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`) work on nati
 </Text>
 ```
 
+### Default Widths
+
+Tailwind 4 defines breakpoints in `rem`. Because `rem` defaults to `14` on native and `16` on web, native breakpoints start at smaller widths:
+
+| Variant | Native | Web |
+| --- | --- | --- |
+| `sm:` | 560 | 640 |
+| `md:` | 672 | 768 |
+| `lg:` | 896 | 1024 |
+| `xl:` | 1120 | 1280 |
+| `2xl:` | 1344 | 1536 |
+
+To use the same widths everywhere, define them in `px`:
+
+```css title="global.css"
+@theme {
+  --breakpoint-md: 768px;
+}
+```
+
 ## Media Queries
 
 Nativewind supports the following media query types on native:
