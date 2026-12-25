@@ -222,7 +222,7 @@ Each Nativewind release requires an exact `react-native-css` version, so install
 
 ## Deprecations
 
-Your `className` usage continues to work in v5. Some APIs are **deprecated** in favour of newer ones, for example `vars()` in favour of `VariableContextProvider`. Deprecated APIs do not emit runtime warnings; TypeScript and lint rules such as `@typescript-eslint/no-deprecated` flag them.
+Your `className` usage continues to work in v5. Some APIs are **deprecated** in favour of newer ones, for example `vars()` in favour of `VariableContextProvider`. TypeScript and lint rules such as `@typescript-eslint/no-deprecated` flag them.
 
 <Callout type="warn">
 **Warning:** Deprecated features will continue to function in v5 but should be migrated away from as soon as possible.
@@ -267,7 +267,7 @@ Tailwind v4 defines breakpoints in `rem`, and `rem` defaults to `14` on native, 
 
 - `ios:`, `android:` and `native:` now win over `dark:` and breakpoints. In v4 it was the other way round. Add a stacked variant such as `ios:dark:` where you relied on the old order.
 - Stacked variants apply only when every condition matches. V4 only checked the innermost one.
-- `rtl:` now follows the layout direction. `first:`, `last:`, `odd:` and `even:` never apply on native. In v4 all five always applied.
+- `rtl:`, `first:`, `last:`, `odd:` and `even:` applied to every element in v4. In v5, `rtl:` follows the layout direction. The other four never apply on native, so set those classes from the item's index.
 
 ### Removed Utilities
 
@@ -310,7 +310,7 @@ The move to import rewrites is driven by a broader shift in the React Native eco
 
 ## `cssInterop` / `remapProps` → Replaced by `styled()`
 
-Nativewind v5 does not export `cssInterop` or `remapProps`. Use the unified [`styled`](/v5/api/styled) API instead. It accepts the same mapping options, but it returns a new wrapper component and leaves the original unchanged, so render the wrapper:
+The `cssInterop` and `remapProps` APIs are replaced with a unified [`styled`](/v5/api/styled) API. It accepts the same mapping options, but it returns a new wrapper component and leaves the original unchanged:
 
 ```jsx
 // Replaces cssInterop(View, { className: 'style' })
