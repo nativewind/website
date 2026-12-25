@@ -30,6 +30,7 @@ Expo 58.1.0 with React Native 0.88.1, React 19.3.0, Reanimated 4.7.1 and Worklet
    - `ring-*` without a color, and other uses of `currentcolor`, are black, or white in dark mode, when no ancestor sets a text color. Before, they used the platform's label color.
    - When two classes on an element set the same text color, font size or variable, its children now inherit from the class that wins, not the last one in `className`. This affects `*-current`, `leading-*`, `tracking-*` and classes that read a variable, such as `bg-(--accent)`.
    - Children no longer inherit a color, font size or variable set with `placeholder:` or `selection:`.
+   - `placeholder:` and `selection:` only set the placeholder and highlight colors. Classes such as `placeholder:p-1`, `placeholder:text-lg` and `placeholder:bg-*` no longer style the input itself. `selection:bg-*` is now the highlight color, and wins over `selection:text-*`.
    - Adding a `direction` to an inline style after mounting remounts the children once, which resets their state. Include the key from the first render, as in `{ direction: isRTL ? "rtl" : undefined }`, or add the `will-change-variable` class. `ScrollView`, `FlatList`, `SectionList`, `VirtualizedList` and `TextInput` are not affected.
    - `transition` and `transition-colors` also animate border colors set for one side.
    - `--font-sans`, `--font-serif` and `--font-mono` set in `@theme` now replace Nativewind's defaults.

@@ -144,6 +144,10 @@ V4 only checked the innermost variant, so `ios:dark:bg-black` also applied on An
 
 `rtl:`, `first:`, `last:`, `odd:` and `even:` applied to every element in v4. In v5, `rtl:` follows the layout direction. The other four never apply on native, so set those classes from the item's index.
 
+### `placeholder:` and `selection:` only set colors
+
+In v4, other styles with these variants applied to the input itself. `placeholder:p-1` padded it, and `selection:bg-*` was its background. In v5, `placeholder:text-*` sets the placeholder color, `selection:bg-*` sets the highlight color, and anything else is dropped. `selection:text-*` still sets the highlight color when there's no `selection:bg-*`.
+
 ### Two classes for the same property
 
 When two classes without variants set the same property, Tailwind 4's stylesheet order decides, and it can differ from Tailwind 3's. `opacity-100 opacity-25` was `0.25` in v4 and is `1` in v5. Remove the class you don't want.

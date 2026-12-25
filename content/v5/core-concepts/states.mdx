@@ -66,10 +66,12 @@ The `selection:` and `placeholder:` modifiers style text selection and placehold
 
 ```tsx
 <TextInput
-  className="selection:text-black placeholder:text-gray-400"
+  className="selection:bg-fuchsia-300 placeholder:text-gray-400"
   placeholder="Enter text..."
 />
 ```
+
+On native, these variants only set colors. `placeholder:text-*` is the placeholder color and `selection:bg-*` is the highlight color. React Native can't change the color of selected text, so `selection:text-*` sets the highlight color too, unless there's a `selection:bg-*`. Other classes, such as `placeholder:italic`, do nothing.
 
 ## Structural Variants
 
