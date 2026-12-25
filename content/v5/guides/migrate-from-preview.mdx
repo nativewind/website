@@ -9,12 +9,12 @@ This guide covers Nativewind 5.0.0-preview.4 with react-native-css 3.0.7 to the 
 Preserve your source, manifests, lockfile and configuration, and capture working screens before updating. Use your existing package manager. For npm:
 
 ```bash
-npm install --save-exact nativewind@5.0.0-rc.0 react-native-css@3.1.0-rc.0
+npm install --save-exact nativewind@5.0.0-rc.3 react-native-css@4.0.0-rc.2
 ```
 
-RC0 requires the exact engine candidate. Keep working Tailwind 4, PostCSS and `withNativewind` configuration. Use the [split Tailwind imports](/v5/getting-started/installation) with unlayered utilities for React Native Web. Expo 57 requires a discovered PostCSS filename such as `postcss.config.mjs`, not `postcss.config.cjs`.
+The release candidate requires this exact engine version. Keep working Tailwind 4, PostCSS and `withNativewind` configuration. Use the [split Tailwind imports](/v5/getting-started/installation) with unlayered utilities for React Native Web. Expo needs a PostCSS filename it discovers, such as `postcss.config.mjs`, not `postcss.config.cjs`.
 
-Expo 57.0.22 with React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Worklets 0.10.1 is the tested target. An older SDK upgrade needs separate verification.
+Expo 58.1.0 with React Native 0.88.1, React 19.3.0, Reanimated 4.7.1 and Worklets 0.13.0 is the tested target. An older SDK upgrade needs separate verification.
 
 ## Check changed contracts
 
@@ -22,6 +22,20 @@ Expo 57.0.22 with React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Workle
 2. Qualified root selectors such as `:root.dark` are rejected on native. Use `prefers-color-scheme` media queries. Preserve custom browser selectors separately.
 3. Unsupported prop declarations were removed: `placeholderClassName`, `indicatorClassName`, `presentationClassName`, `cssInterop` and StatusBar `className`. Use supported native props or [styled mappings](/v5/api/styled). TextInput placeholder color uses `placeholder:` utilities.
 4. Recheck workarounds for line height, ripple, corner styling and prop mappings against the RC before removing them.
+5. If you are on a preview, rc.0 or rc.1, review the [rc.2 breaking changes](https://github.com/nativewind/nativewind/releases/tag/5.0.0-rc.2). They cover variables that no longer reach children, transform order, `py-*` and `px-*` on Android TextInput, and `placeholder:` and `selection:` order. The `nativewind-v5-rc2` skill finds affected code.
+6. If you are on rc.2 or earlier, check these on native:
+   - A later padding, margin, inset, border, radius or gap class now replaces an earlier one for a single side. `pl-4 md:px-0` has no left padding from `md:` up. Before, it kept `pl-4`.
+   - `basis-auto`, `flex-none`, `flex-auto` and `flex-initial` now reset the flex basis. With `flex-1 md:flex-none`, the element's width or content sets its size from `md:` up. Before, it kept the `0%` basis from `flex-1`.
+   - `origin-*`, `mix-blend-*`, `text-start`, `text-end` and `bg-gradient-to-*` did nothing before and now apply. So do `ListHeaderComponentClassName` and `ListFooterComponentClassName` on `SectionList`.
+   - `ring-*` without a color, and other uses of `currentcolor`, are black, or white in dark mode, when no ancestor sets a text color. Before, they used the platform's label color.
+   - When two classes on an element set the same text color, font size or variable, its children now inherit from the class that wins, not the last one in `className`. This affects `*-current`, `leading-*`, `tracking-*` and classes that read a variable, such as `bg-(--accent)`.
+   - Children no longer inherit a color, font size or variable set with `placeholder:` or `selection:`.
+   - `placeholder:` and `selection:` only set the placeholder and highlight colors. Classes such as `placeholder:p-1`, `placeholder:text-lg` and `placeholder:bg-*` no longer style the input itself. `selection:bg-*` is now the highlight color, and wins over `selection:text-*`.
+   - Adding a `direction` to an inline style after mounting remounts the children once, which resets their state. Include the key from the first render, as in `{ direction: isRTL ? "rtl" : undefined }`, or add the `will-change-variable` class. `ScrollView`, `FlatList`, `SectionList`, `VirtualizedList` and `TextInput` are not affected.
+   - `transition` and `transition-colors` also animate border colors set for one side.
+   - `--font-sans`, `--font-serif` and `--font-mono` set in `@theme` now replace Nativewind's defaults.
+
+See the [Nativewind](https://github.com/nativewind/nativewind/releases) and [react-native-css](https://github.com/nativewind/react-native-css/releases) release notes for the full list, including changes that only affect custom CSS.
 
 `vars()`, the deprecated Nativewind color scheme hook, `useUnstableNativeVariable` and the `nativeStyleToProp` alias are still available. They do not need to be replaced just to update the RC.
 
@@ -37,6 +51,6 @@ The [skill](https://github.com/nativewind/nativewind/tree/main/skills/nativewind
 
 Restart Metro after replacing the engine. Rebuild if native dependencies or configuration change. Check dependency alignment, types, production bundles and actual screens on each supported platform, including input, navigation, themes and animations. On the tested native target, `Appearance.setColorScheme("unspecified")` restores system appearance after an override.
 
-See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for platform limits. Android animation cancellation has a known upstream issue. Keep unavailable checks marked as pending.
+See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for platform limits. Keep unavailable checks marked as pending.
 
 To revert, restore only this migration's source, manifest, lockfile and configuration changes from the snapshot, reinstall, and rebuild if needed.

@@ -8,9 +8,9 @@ import { CopyMigrationButton } from "@/components/copy-migration-button";
 
 ## Choose the migration path
 
-This guide targets Nativewind 5.0.0-rc.0 and react-native-css 3.1.0-rc.0 from Nativewind v4, including v4.2.7. V4 remains stable and uses Tailwind CSS 3. If you are already on v5 preview.4, follow [Upgrade a v5 preview](/v5/guides/migrate-from-preview).
+This guide targets Nativewind 5.0.0-rc.3 and react-native-css 4.0.0-rc.2 from Nativewind v4, including v4.2.7. V4 remains stable and uses Tailwind CSS 3. If you are already on v5 preview.4, follow [Upgrade a v5 preview](/v5/guides/migrate-from-preview).
 
-The RC was tested with Expo 57.0.22, React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Worklets 0.10.1. Upgrade and verify an older Expo SDK separately. Do not force native dependency versions just to satisfy a styling migration.
+The RC was tested with Expo 58.1.0, React Native 0.88.1, React 19.3.0, Reanimated 4.7.1 and Worklets 0.13.0. Upgrade and verify an older Expo SDK separately. Do not force native dependency versions just to satisfy a styling migration.
 
 NativewindUI v4 components should remain on Nativewind v4. Use their supported v4 setup instead of partially converting them to v5.
 
@@ -33,8 +33,8 @@ Update Nativewind, its engine and Tailwind/PostCSS together in your manifest bef
 ```json
 {
   "dependencies": {
-    "nativewind": "5.0.0-rc.0",
-    "react-native-css": "3.1.0-rc.0"
+    "nativewind": "5.0.0-rc.3",
+    "react-native-css": "4.0.0-rc.2"
   },
   "devDependencies": {
     "tailwindcss": "4.1.12",
@@ -46,7 +46,7 @@ Update Nativewind, its engine and Tailwind/PostCSS together in your manifest bef
 
 Merge these entries into your existing manifest; do not replace it. Install PostCSS as shown in the [installation guide](/v5/getting-started/installation), and let `npx expo install` align Reanimated, Worklets, safe area context and expo-system-ui with your SDK.
 
-Nativewind RC0 requires the exact engine candidate above. The packages cannot be upgraded independently for this release. Remove direct `react-native-css-interop` dependencies only after checking that no application or workspace consumer still needs them.
+Nativewind requires the exact engine version above. The packages cannot be upgraded independently for this release. Remove direct `react-native-css-interop` dependencies only after checking that no application or workspace consumer still needs them.
 
 If npm reports `ERESOLVE` from the stale v4/Tailwind 3 graph, do not use `--force` or `--legacy-peer-deps`. Follow the [tested recovery procedure](https://github.com/nativewind/nativewind/blob/main/skills/nativewind-v4-to-v5/references/installation.md), which saves the intended manifest and lets npm update the styling dependency group without deleting the lockfile. Workspaces require a consumer inventory first.
 
@@ -71,7 +71,7 @@ Create or update `postcss.config.mjs`, preserving unrelated plugins:
 export default { plugins: { "@tailwindcss/postcss": {} } };
 ```
 
-Expo 57 does not discover `postcss.config.cjs`. Follow the installation guide to pin lightningcss 1.30.1 through your package manager's overrides or resolutions.
+Expo does not discover `postcss.config.cjs`. Follow the installation guide to pin lightningcss 1.30.1 through your package manager's overrides or resolutions.
 
 ## 4. Update Babel, Metro and TypeScript
 
@@ -90,7 +90,7 @@ Wrap your existing Metro config rather than discarding custom resolvers. The v4 
 
 Use [styled](/v5/api/styled) for components that need explicit mapping. The RC does not export `cssInterop` or `remapProps` from Nativewind. Do not mechanically rename those functions: `styled` returns a wrapper that must be used, and prop destinations and precedence need to be checked. There is no `global` option. `nativeStyleMapping` is the current mapping option; `nativeStyleToProp` remains a deprecated alias.
 
-For native theme overrides, use `Appearance.setColorScheme("dark")` or `"light"`. On the Expo 57 target, `"unspecified"` restores system appearance. Set `expo.userInterfaceStyle` to `"automatic"`. Preserve any custom browser theme selection separately. See [Dark Mode](/v5/core-concepts/dark-mode).
+For native theme overrides, use `Appearance.setColorScheme("dark")` or `"light"`. `"unspecified"` restores system appearance. Set `expo.userInterfaceStyle` to `"automatic"`. Preserve any custom browser theme selection separately. See [Dark Mode](/v5/core-concepts/dark-mode).
 
 Prefer [VariableContextProvider](/v5/guides/themes) for runtime variables and exclude variables that must remain dynamic from compiler inlining. Cross platform lengths need units, for example `"80px"`. `vars()`, the Nativewind color scheme hook and `useUnstableNativeVariable` remain available; deprecated does not mean removed.
 
@@ -98,9 +98,87 @@ Remove legacy `@cssInterop` or `@react-native` configuration after translating i
 
 Props such as `placeholderClassName`, `indicatorClassName`, `presentationClassName`, `cssInterop` and StatusBar `className` no longer have declarations for unsupported v5 mappings. Use native props or explicit supported wrappers. TextInput supports `className="placeholder:text-gray-500"`.
 
-Shadows now use React Native `boxShadow`, and animations use Reanimated CSS animations. Compare the affected screens with your baseline. See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for value and platform limits, including the known Android animation cancellation issue.
+Shadows now use React Native `boxShadow` with Tailwind 4's values, so they look lighter than in v4. Animations use Reanimated CSS animations. Letter spacing utilities (`tracking-*`) use Tailwind 4's `em` values, resolved against each element's font size, so text can render tighter or looser than in v4. Safe area utilities such as `p-safe` resolve device insets through the `nativewind/theme` stylesheet and can add padding where v4 applied none, for example in Android edge-to-edge layouts; remove any fixed padding you added to compensate. Compare the affected screens with your baseline. See the [RC compatibility guide](https://github.com/nativewind/nativewind/blob/main/docs/rc-compatibility.md) for value and platform limits.
 
-## 6. Verify and recover
+## 6. Check for changed styles
+
+These changes don't cause build errors, so look for them in your classes and on screen.
+
+### Breakpoints are narrower
+
+Tailwind 4 defines breakpoints in `rem`, and `rem` defaults to `14` on native. Each one now starts at a smaller width than in v4:
+
+| Variant | v4 | v5 on native |
+| --- | --- | --- |
+| `sm:` | 640 | 560 |
+| `md:` | 768 | 672 |
+| `lg:` | 1024 | 896 |
+| `xl:` | 1280 | 1120 |
+| `2xl:` | 1536 | 1344 |
+
+`max-*` variants and `container` change with them. To keep the v4 widths, define the breakpoints in `px`:
+
+```css title="global.css"
+@theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+```
+
+### Platform variants win over `dark:` and breakpoints
+
+In v4, `dark:` and breakpoint variants won over `ios:`, `android:` and `native:`. In v5 it's the other way round. In dark mode on iOS, `dark:bg-black ios:bg-white` was black in v4 and is white in v5. Stack the variants to get the v4 result:
+
+```tsx
+<View className="dark:bg-black ios:bg-white ios:dark:bg-black" />
+```
+
+### Every stacked variant must match
+
+V4 only checked the innermost variant, so `ios:dark:bg-black` also applied on Android, and `md:dark:bg-black` applied on phones. V5 needs all of them to match.
+
+### Variants that always applied in v4
+
+`rtl:`, `first:`, `last:`, `odd:` and `even:` applied to every element in v4. In v5, `rtl:` follows the layout direction. The other four never apply on native, so set those classes from the item's index.
+
+### `placeholder:` and `selection:` only set colors
+
+In v4, other styles with these variants applied to the input itself. `placeholder:p-1` padded it, and `selection:bg-*` was its background. In v5, `placeholder:text-*` sets the placeholder color, `selection:bg-*` sets the highlight color, and anything else is dropped. `selection:text-*` still sets the highlight color when there's no `selection:bg-*`.
+
+### Two classes for the same property
+
+When two classes without variants set the same property, Tailwind 4's stylesheet order decides, and it can differ from Tailwind 3's. `opacity-100 opacity-25` was `0.25` in v4 and is `1` in v5. Remove the class you don't want.
+
+### Renamed and changed utilities
+
+| v4 | v5 |
+| --- | --- |
+| `shadow-sm`, `shadow` | `shadow-xs`, `shadow-sm` |
+| `rounded-sm`, `rounded` | `rounded-xs`, `rounded-sm` |
+| `elevation-sm`, `elevation` | `elevation-xs`, `elevation-sm` |
+| `ring` (3px, blue) | `ring-3 ring-blue-500/50`. `ring` is now 1px in the text color |
+| `text-[--brand]`, `bg-[--brand]` | `text-(--brand)`, `bg-(--brand)`. The old form does nothing |
+| `{}-[prop]:` | `@map/prop:` |
+
+The default color palette also changed, and `font-mono` is Menlo on iOS instead of Courier New.
+
+### Removed utilities
+
+| v4 | Use instead |
+| --- | --- |
+| `pointer-events-box-none`, `pointer-events-box-only` | The `pointerEvents` prop |
+| `border-hairline` | `@utility border-hairline { border-width: hairlineWidth(); }` |
+| `elevation-[3]` | A theme value, such as `--elevation-card: 3` for `elevation-card` |
+| `ripple-bordered`, `ripple-transparent` | The `android_ripple` prop |
+| `pt-safe-or-0.5` and other fractional or `px` `*-safe-or-*` | A whole number, such as `pt-safe-or-1` |
+| `windows:`, `macos:` | A [`@custom-variant`](/v5/customization/theme#custom-variants) |
+
+`colorScheme`, `useSafeAreaEnv`, `StyleSheet` and `createInteropElement` are no longer exported from `nativewind`.
+
+## 7. Verify and recover
 
 Restart Metro with `npx expo start --clear`. Rebuild native apps when native dependencies or configuration change. Run typechecks and production bundles, then compare actual rendering and interactions on every supported platform. Include theme override and system restoration, mappings, text entry, navigation and animations.
 

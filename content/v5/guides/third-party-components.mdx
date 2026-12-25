@@ -58,6 +58,6 @@ For components that forward styles to another styled consumer, the optional thir
 
 ## TypeScript and migration
 
-Use the typed wrapper returned by `styled`. Adding a declaration for an unsupported prop does not implement its runtime mapping. In RC0, props such as `indicatorClassName` and `presentationClassName` are not built in mappings. Use the underlying native prop or an explicitly supported wrapper.
+Use the typed wrapper returned by `styled`. Adding a declaration for an unsupported prop does not implement its runtime mapping. In v5, props such as `indicatorClassName` and `presentationClassName` are not built in mappings. Use the underlying native prop or an explicitly supported wrapper.
 
-The v4 `cssInterop` and `remapProps` exports are not available from Nativewind RC0. `nativeStyleToProp` remains a deprecated alias for `nativeStyleMapping`, but there is no `global` option. Preserve component identity, verify nested destinations and test native and browser behavior when migrating.
+The v4 `cssInterop` and `remapProps` exports are not available from Nativewind v5. `nativeStyleToProp` remains a deprecated alias for `nativeStyleMapping`, but there is no `global` option. Preserve component identity, verify nested destinations and test native and browser behavior when migrating.

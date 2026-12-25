@@ -15,6 +15,20 @@ When multiple classes target the same property, the last class in the stylesheet
 <Text className="text-blue-500 text-red-500" />
 ```
 
+## Variant Order
+
+`className` order doesn't matter for variants either. When two variants set the same property and both match, breakpoints and `dark:` win over the class without a variant, and platform variants (`ios:`, `android:`, `native:`) win over both:
+
+```tsx
+// On iOS in dark mode, the background is white
+<View className="dark:bg-black ios:bg-white" />
+
+// Stack the variants to change it: now it's black
+<View className="dark:bg-black ios:bg-white ios:dark:bg-black" />
+```
+
+A stacked variant applies only when all of its conditions match.
+
 ## Specificity Order
 
 Styles are applied in the following order of precedence (lowest to highest):
@@ -66,6 +80,8 @@ function MyText({ className, ...props }) {
   return <Text className={`text-base text-black ${className}`} {...props} />;
 }
 
-// User's className takes effect via CSS source order
+// red, because text-red-500 comes after text-black in the stylesheet
 <MyText className="text-red-500" />
 ```
+
+This depends on the two classes: a class passed in loses if it comes earlier in the stylesheet. To always let the passed class win, merge them with a library such as [tailwind-merge](https://github.com/dcastil/tailwind-merge).

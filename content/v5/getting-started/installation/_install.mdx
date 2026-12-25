@@ -4,9 +4,9 @@ title: _install helper
 
 import NPM from "./_npm.mdx";
 
-Install the exact RC pair together. Nativewind 5.0.0-rc.0 requires react-native-css 3.1.0-rc.0; do not combine the RC with an unpinned engine.
+Install the exact RC pair together. Nativewind 5.0.0-rc.3 requires react-native-css 4.0.0-rc.2; do not combine the RC with an unpinned engine.
 
-<NPM expo={false} exact deps={["nativewind@5.0.0-rc.0", "react-native-css@3.1.0-rc.0"]} />
+<NPM expo={false} exact deps={["nativewind@5.0.0-rc.3", "react-native-css@4.0.0-rc.2"]} />
 
 In an Expo project, let Expo select compatible native dependencies:
 
@@ -14,4 +14,4 @@ In an Expo project, let Expo select compatible native dependencies:
 npx expo install react-native-reanimated react-native-worklets react-native-safe-area-context expo-system-ui
 ```
 
-The tested target is Expo 57.0.22, React Native 0.86.3, React 19.2.3, Reanimated 4.5.1 and Worklets 0.10.1. The engine declares React Native >=0.81 and @expo/metro-config >=54 minimums; those minimums do not establish RC verification on every older SDK. Handle an Expo SDK upgrade separately from the styling migration.
+The tested target is Expo 58.1.0, React Native 0.88.1, React 19.3.0, Reanimated 4.7.1 and Worklets 0.13.0. The engine declares React Native >=0.81 and @expo/metro-config >=54 minimums; those minimums do not establish RC verification on every older SDK. Handle an Expo SDK upgrade separately from the styling migration.
