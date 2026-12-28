@@ -1,6 +1,7 @@
 import ExpoAutoResizingInput from "@/app/assets/expo-auto-resizing-input.png";
 import ExpoBottomMenu from "@/app/assets/expo-bottom-menu.png";
 import ExpoPlayground from "@/app/assets/expo-playground.png";
+import LambdaUI from "@/app/assets/lambda-ui.jpg";
 
 function shuffleArray<T>(array: T[]): T[] {
   for (let i = array.length - 1; i > 0; i--) {
@@ -100,6 +101,19 @@ export const posts = [
       avatar: 'https://avatars.githubusercontent.com/u/72416925?v=4',
       github: "https://github.com/rs-4",
       twitter: "https://x.com/rsStats_",
+    }
+  },
+  {
+    title: "Lambda UI",
+    url: "https://lambdaui.shiplog-app.com/space",
+    image: LambdaUI,
+    description: "Expo app templates and screens built with NativeWind and Reanimated. Copy, paste, and ship your next mobile app.",
+    author: {
+      name: 'Nick',
+      username: 'codeewithnick',
+      avatar: 'https://avatars.githubusercontent.com/u/110747371?v=4',
+      github: "https://github.com/NickKengne",
+      twitter: "https://x.com/codeewithnick",
     }
   }
 ]
